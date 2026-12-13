@@ -1,6 +1,6 @@
 # Architecture & Engineering Evolution - Graias Lab
 
-## 1. Overview & Module Layout (`v1.3.0`)
+## 1. Overview & Module Layout (`v1.3.1`)
 
 **Graias Lab** (`graias-lab`) separates probabilistic LLM generation from deterministic contract verification. Each run chains three sequential **Gemini 3** turns (`Pênfredo → Dino → Ênio`) via `@google/genai` and validates every output locally in JavaScript with zero extra API tokens.
 
@@ -45,12 +45,13 @@ The Test Oracle layer acts as an independent contract auditor:
 
 ---
 
-## 4. Evolution History (`v1.1.0 → v1.3.0`)
+## 4. Evolution History (`v1.1.0 → v1.3.1`)
 
 - **Legacy Prototype:** Bootstrapped on Android/Termux as *Kinetic Orchestrator*, then migrated to Windows/Node.js.
 - **`v1.1.0` (`2026-11-27` to `2026-12-05`):** Dedicated Gemini 3 models per role, `A:O` telemetry, and execution of the `100`-run standardized campaign.
 - **`v1.2.0`:** Hardened `evaluateDevOracle` (deterministic `sabotage` cross-check + exploratory `HTTP 200` guard), crash-safe incremental `saveEvidenceReport`, `MAX_BATCH_RUNS` + `--force`, and offline `node:test` suite.
-- **`v1.3.0`:** Split monolithic `index.js` into `src/`, added `GOOGLE_SHEETS_TAB_NAME`, GitHub Actions CI, bilingual docs, and complete rebranding to **Graias Lab** (`graias-lab`).
+- **`v1.3.0`:** Split monolithic `index.js` into `src/`, added `GOOGLE_SHEETS_TAB_NAME`, GitHub Actions CI, and bilingual docs.
+- **`v1.3.1`:** Complete rebranding to **Graias Lab** (`graias-lab`), streamlined bilingual READMEs, dedicated `docs/ARCHITECTURE.md` and `docs/CAMPAIGN_REPORT.md`, Looker Studio alignment, and trivia/lore documentation.
 
 ---
 

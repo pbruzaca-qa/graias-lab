@@ -6,7 +6,7 @@
 
 > Educational QA laboratory. All personas, payment flows, payloads, and defect simulations are 100% fictional.
 
-A Node.js CLI orchestrator (`v1.3.0`) that simulates a multi-role fintech delivery loop using three AI agents (**Pênfredo**, **Dino**, and **Ênio**), a deterministic JavaScript **Test Oracle**, Shift-Left fault injection, Google Sheets telemetry (`A:O`), incremental Markdown evidence, native `node:test` unit tests, GitHub Actions CI, and a live **Looker Studio** dashboard.
+A Node.js CLI orchestrator (`v1.3.1`) that simulates a multi-role fintech delivery loop using three AI agents (**Pênfredo**, **Dino**, and **Ênio**), a deterministic JavaScript **Test Oracle**, Shift-Left fault injection, Google Sheets telemetry (`A:O`), incremental Markdown evidence, native `node:test` unit tests, GitHub Actions CI, and a live **Looker Studio** dashboard.
 
 **Live Telemetry Dashboard:** [Graias Lab - Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
 
@@ -25,7 +25,7 @@ A Node.js CLI orchestrator (`v1.3.0`) that simulates a multi-role fintech delive
 
 ## Campaign KPIs (`GRAIAS-LAB-S01`, Executed on `v1.1.0`, `2026-11-27` to `2026-12-05`)
 
-> **Version Transparency Note:** The `100`-run dataset below was executed on `v1.1.0`. The orchestrator engine is now on **`v1.3.0`** (modular `src/`, env-configured Sheets tab, CI/CD, and bilingual docs) with **100% compatibility** with the `A:O` schema and Looker Studio dashboard.
+> **Version Transparency Note:** The `100`-run dataset below was executed on `v1.1.0`. The orchestrator engine is now on **`v1.3.1`** (modular `src/`, env-configured Sheets tab, CI/CD, and bilingual docs) with **100% compatibility** with the `A:O` schema and Looker Studio dashboard.
 
 | Metric | Value | Notes |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ See the full breakdown (`HTTP 200 ≠ Valid Behavior`, `100` runs vs. `32` `.md`
 
 ---
 
-## Multi-Agent Pipeline (`v1.3.0`)
+## Multi-Agent Pipeline (`v1.3.1`)
 
 | Agent | Role | System Prompt | Default Model | Exploratory Fault Margin |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ See the full breakdown (`HTTP 200 ≠ Valid Behavior`, `100` runs vs. `32` `.md`
 | **Dino** | Scrum Master & Test Data (SM) | `prompts/dino_sm.txt` | `gemini-3.5-flash-lite` | `15%` (wrong endpoint or invalid success payload) |
 | **Ênio** | Simulated Backend Developer | `prompts/enio_dev.txt` | `gemini-3.6-flash` | `15%` (`race_condition` or `webhook_timeout` injection) |
 
-Deep dive into `src/` modules, Test Oracles, Batch Guard, and `v1.1.0 → v1.3.0` evolution: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Deep dive into `src/` modules, Test Oracles, Batch Guard, and `v1.1.0 → v1.3.1` evolution: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 ---
 
@@ -87,7 +87,7 @@ node index.js all 65 # Full deterministic suite (PAY-001 to PAY-011)
 
 ## Documentation & QA Artifacts Index
 
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) - Modular `src/` architecture, Test Oracles, Batch Guard, `v1.1.0 → v1.3.0` evolution, and trivia
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) - Modular `src/` architecture, Test Oracles, Batch Guard, `v1.1.0 → v1.3.1` evolution, and trivia
 - [`docs/CAMPAIGN_REPORT.md`](./docs/CAMPAIGN_REPORT.md) - Full `GRAIAS-LAB-S01` (`100`-run) QA analysis, defect distribution, and evidence audit notes
 - [`docs/test-cases/test-cases-catalog.md`](./docs/test-cases/test-cases-catalog.md) - Traceable test matrix (`PAY-001`–`PAY-011`) and exploratory rules
 - [`docs/bugs/bugs-log.md`](./docs/bugs/bugs-log.md) - Central QA triage log separating controlled faults from real defects
