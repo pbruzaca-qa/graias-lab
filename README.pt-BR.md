@@ -6,7 +6,7 @@
 
 > Laboratório educacional de QA. Todas as personas, fluxos de pagamento, payloads e simulações de defeitos são 100% fictícios.
 
-Orquestrador CLI em Node.js (`v1.3.0`) que simula um ciclo completo de entrega de software fintech com três agentes de IA (**Pênfredo**, **Dino** e **Ênio**), **Test Oracle** determinístico em JavaScript, injeção de falhas Shift-Left, telemetria no Google Sheets (`A:O`), evidências incrementais em Markdown, testes unitários (`node:test`), CI no GitHub Actions e dashboard ao vivo no **Looker Studio**.
+Orquestrador CLI em Node.js (`v1.3.1`) que simula um ciclo completo de entrega de software fintech com três agentes de IA (**Pênfredo**, **Dino** e **Ênio**), **Test Oracle** determinístico em JavaScript, injeção de falhas Shift-Left, telemetria no Google Sheets (`A:O`), evidências incrementais em Markdown, testes unitários (`node:test`), CI no GitHub Actions e dashboard ao vivo no **Looker Studio**.
 
 **Dashboard de Telemetria ao Vivo:** [Graias Lab - Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
 
@@ -25,7 +25,7 @@ Orquestrador CLI em Node.js (`v1.3.0`) que simula um ciclo completo de entrega d
 
 ## KPIs da Campanha (`GRAIAS-LAB-S01`, Executada na `v1.1.0`, `2026-11-27` a `2026-12-05`)
 
-> **Nota de Transparência entre Versões:** O conjunto oficial de `100` execuções abaixo foi gerado na `v1.1.0`. O motor atual está na **`v1.3.0`** (módulos em `src/`, aba configurável por ambiente, CI/CD e documentação bilíngue) com **100% de compatibilidade** com o esquema `A:O` e o Looker Studio.
+> **Nota de Transparência entre Versões:** O conjunto oficial de `100` execuções abaixo foi gerado na `v1.1.0`. O motor atual está na **`v1.3.1`** (módulos em `src/`, aba configurável por ambiente, CI/CD e documentação bilíngue) com **100% de compatibilidade** com o esquema `A:O` e o Looker Studio.
 
 | Métrica | Valor | Observações |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Veja a análise completa (`HTTP 200 ≠ Comportamento Válido`, `100` runs vs. `
 
 ---
 
-## Arquitetura Multiagente (`v1.3.0`)
+## Arquitetura Multiagente (`v1.3.1`)
 
 | Agente | Papel | Prompt de Sistema | Modelo Padrão | Margem de Falha Exploratória |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Veja a análise completa (`HTTP 200 ≠ Comportamento Válido`, `100` runs vs. `
 | **Dino** | Scrum Master & Massa de Dados (SM) | `prompts/dino_sm.txt` | `gemini-3.5-flash-lite` | `15%` (endpoint errado ou payload inválido) |
 | **Ênio** | Desenvolvedor Backend Simulado | `prompts/enio_dev.txt` | `gemini-3.6-flash` | `15%` (`race_condition` ou `webhook_timeout`) |
 
-Detalhes dos módulos em `src/`, Test Oracles, Batch Guard e evolução `v1.1.0 → v1.3.0` em [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Detalhes dos módulos em `src/`, Test Oracles, Batch Guard e evolução `v1.1.0 → v1.3.1` em [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 ---
 
@@ -87,7 +87,7 @@ node index.js all 65 # Suíte determinística completa (PAY-001 a PAY-011)
 
 ## Índice de Documentação e Artefatos de QA
 
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) - Arquitetura modular em `src/`, Test Oracles, Batch Guard, histórico `v1.1.0 → v1.3.0` e curiosidades
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) - Arquitetura modular em `src/`, Test Oracles, Batch Guard, histórico `v1.1.0 → v1.3.1` e curiosidades
 - [`docs/CAMPAIGN_REPORT.md`](./docs/CAMPAIGN_REPORT.md) - Relatório completo da campanha `GRAIAS-LAB-S01` (`100` runs), achados e auditoria de evidências
 - [`docs/test-cases/test-cases-catalog.md`](./docs/test-cases/test-cases-catalog.md) - Matriz rastreável (`PAY-001`–`PAY-011`) e regras exploratórias
 - [`docs/bugs/bugs-log.md`](./docs/bugs/bugs-log.md) - Log central de triagem separando falhas controladas de defeitos reais
