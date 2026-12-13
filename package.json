@@ -1,7 +1,7 @@
 {
-  "name": "lab-greias",
+  "name": "graias-lab",
   "version": "1.3.0",
-  "description": "Central CLI orchestrator for the Lab Gréias multi-agent QA simulation architecture (Pênfredo, Dino, and Ênio).",
+  "description": "Central CLI orchestrator for the Graias Lab multi-agent QA simulation architecture (Pênfredo, Dino, and Ênio).",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pbruzaca-qa/lab-greias.git"
+    "url": "git+https://github.com/pbruzaca-qa/graias-lab.git"
   },
   "keywords": [
     "qa",
@@ -24,9 +24,9 @@
   "license": "GPL-3.0-or-later",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/pbruzaca-qa/lab-greias/issues"
+    "url": "https://github.com/pbruzaca-qa/graias-lab/issues"
   },
-  "homepage": "https://github.com/pbruzaca-qa/lab-greias#readme",
+  "homepage": "https://github.com/pbruzaca-qa/graias-lab#readme",
   "dependencies": {
     "@google/genai": "^2.24.0",
     "dotenv": "^18.0.4",

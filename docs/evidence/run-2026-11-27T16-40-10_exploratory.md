@@ -1,4 +1,4 @@
-# Lab Gréias — Execution & Oracle Evidence Report
+# Graias Lab — Execution & Oracle Evidence Report
 
 - **Generated at:** 2026-11-27T16:40:10.859Z
 - **Model:** `gemini-3-flash-preview`
@@ -50,7 +50,7 @@
 **Dino (SM):**
 ```json
 {
-  "sprint_id": "GREIAS-LAB-S02-PIX",
+  "sprint_id": "GRAIAS-LAB-S02-PIX",
   "impacted_endpoints": [
     "POST /v1/payments/pix",
     "GET /v1/dicta/keys/{key}",

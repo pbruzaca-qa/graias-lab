@@ -33,7 +33,7 @@ const VALID_PO_JSON = JSON.stringify({
 });
 
 const VALID_SM_JSON = JSON.stringify({
-  sprint_id: 'GREIAS-LAB-S01',
+  sprint_id: 'GRAIAS-LAB-S01',
   impacted_endpoints: ['POST /v1/payments'],
   sample_payload_success: { payment_method: 'pix', amount: 100.5 },
   sample_payload_error: { payment_method: 'pix', amount: -10 },
@@ -68,7 +68,7 @@ test('evaluateSmOracle validates endpoint and positive success amount', () => {
 
   const wrongEndpoint = evaluateSmOracle(
     JSON.stringify({
-      sprint_id: 'GREIAS-LAB-S01',
+      sprint_id: 'GRAIAS-LAB-S01',
       impacted_endpoints: ['GET /v1/wrong-endpoint'],
       sample_payload_success: { payment_method: 'pix', amount: 50 },
       sample_payload_error: {},
@@ -78,7 +78,7 @@ test('evaluateSmOracle validates endpoint and positive success amount', () => {
 
   const negativeAmount = evaluateSmOracle(
     JSON.stringify({
-      sprint_id: 'GREIAS-LAB-S01',
+      sprint_id: 'GRAIAS-LAB-S01',
       impacted_endpoints: ['POST /v1/payments'],
       sample_payload_success: { payment_method: 'pix', amount: 0 },
       sample_payload_error: {},
@@ -275,7 +275,7 @@ test('formatSaoPauloTimestamp and buildRunId follow expected formats', () => {
 });
 
 test('saveEvidenceReport persists incrementally to disk', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-greias-test-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'graias-lab-test-'));
   try {
     const filename = 'run-test_exploratory_x2.md';
     const run1 = {
@@ -315,8 +315,8 @@ test('getSheetTabName and buildSheetRange use GOOGLE_SHEETS_TAB_NAME with safe f
   const prev = process.env.GOOGLE_SHEETS_TAB_NAME;
   try {
     delete process.env.GOOGLE_SHEETS_TAB_NAME;
-    assert.equal(getSheetTabName(), 'Lab-Greias');
-    assert.equal(buildSheetRange(), "'Lab-Greias'!A:O");
+    assert.equal(getSheetTabName(), 'Graias-Lab');
+    assert.equal(buildSheetRange(), "'Graias-Lab'!A:O");
 
     process.env.GOOGLE_SHEETS_TAB_NAME = 'Testes-v1.3';
     assert.equal(getSheetTabName(), 'Testes-v1.3');

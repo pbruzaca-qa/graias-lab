@@ -1,4 +1,4 @@
-# Lab Gréias — Execution & Oracle Evidence Report
+# Graias Lab — Execution & Oracle Evidence Report
 
 - **Generated at:** 2026-12-05T05:11:11.513Z
 - **Models:** Pênfredo=`gemini-3.1-flash-lite` | Dino=`gemini-3.5-flash-lite` | Ênio=`gemini-3.6-flash`
@@ -56,7 +56,7 @@
 **Dino (SM):**
 ```json
 {
-  "sprint_id": "GREIAS-LAB-S01",
+  "sprint_id": "GRAIAS-LAB-S01",
   "impacted_endpoints": [
     "POST /v1/payments"
   ],
@@ -128,7 +128,7 @@
 **Dino (SM):**
 ```json
 {
-  "sprint_id": "GREIAS-LAB-S01",
+  "sprint_id": "GRAIAS-LAB-S01",
   "impacted_endpoints": [
     "GET /v1/wrong-endpoint"
   ],
@@ -197,7 +197,7 @@
 **Dino (SM):**
 ```json
 {
-  "sprint_id": "GREIAS-LAB-S01",
+  "sprint_id": "GRAIAS-LAB-S01",
   "impacted_endpoints": [
     "POST /v1/payments"
   ],
@@ -264,7 +264,7 @@
 **Dino (SM):**
 ```json
 {
-  "sprint_id": "GREIAS-LAB-S01",
+  "sprint_id": "GRAIAS-LAB-S01",
   "impacted_endpoints": [
     "POST /v1/payments"
   ],

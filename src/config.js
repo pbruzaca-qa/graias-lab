@@ -10,7 +10,7 @@ const AGENT_MODELS = {
 
 const EVIDENCE_BASE_URL =
   process.env.EVIDENCE_BASE_URL ||
-  'https://github.com/pbruzaca-qa/lab-greias/blob/main/docs/evidence';
+  'https://github.com/pbruzaca-qa/graias-lab/blob/main/docs/evidence';
 
 const EXPLORATORY_FAULT_RATE = 0.15;
 const ALLOWED_HTTP_STATUSES = [200, 400, 404, 409, 422, 500, 504];
@@ -20,7 +20,7 @@ const parsedMaxBatch = Number.parseInt(process.env.MAX_BATCH_RUNS || '19', 10);
 const MAX_BATCH_RUNS =
   Number.isNaN(parsedMaxBatch) || parsedMaxBatch <= 0 ? 19 : parsedMaxBatch;
 
-const SHEET_TAB = (process.env.GOOGLE_SHEETS_TAB_NAME || '').trim() || 'Lab-Greias';
+const SHEET_TAB = (process.env.GOOGLE_SHEETS_TAB_NAME || '').trim() || 'Graias-Lab';
 
 const CONDITIONS = [
   {

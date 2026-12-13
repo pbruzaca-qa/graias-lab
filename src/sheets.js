@@ -4,7 +4,7 @@ const { google } = require('googleapis');
 const { ROOT_DIR } = require('./config');
 
 function getSheetTabName() {
-  return (process.env.GOOGLE_SHEETS_TAB_NAME || '').trim() || 'Lab-Greias';
+  return (process.env.GOOGLE_SHEETS_TAB_NAME || '').trim() || 'Graias-Lab';
 }
 
 function buildSheetRange(tabName = getSheetTabName()) {
@@ -63,7 +63,7 @@ async function saveToSheets(testReport) {
       resource: { values },
     });
 
-    console.log(`📊 [Sheets] Run ${testReport.runId} saved to "${tabName}" (${range})!`);
+    console.log(`✅ [Sheets] Run ${testReport.runId} saved to "${tabName}" (${range})!`);
   } catch (error) {
     console.error('❌ [Sheets] Failed to save execution data:', error.message);
   }

@@ -48,7 +48,7 @@ async function runAgents(condition, meta) {
 
   try {
     console.log(
-      `🤖 Connecting via official Gemini SDK (PO: ${AGENT_MODELS.po} | SM: ${AGENT_MODELS.sm} | Dev: ${AGENT_MODELS.dev})...`
+      `🔌 Connecting via official Gemini SDK (PO: ${AGENT_MODELS.po} | SM: ${AGENT_MODELS.sm} | Dev: ${AGENT_MODELS.dev})...`
     );
 
     const apiKey = process.env.GEMINI_API_KEY;
@@ -71,7 +71,7 @@ async function runAgents(condition, meta) {
 
     const ai = new GoogleGenAI({ apiKey });
 
-    console.log('📂 Loading agent system prompts...');
+    console.log('📜 Loading agent system prompts...');
     const promptPenfredo = fs.readFileSync(
       path.join(ROOT_DIR, 'prompts', 'penfredo_po.txt'),
       'utf8'
@@ -111,7 +111,7 @@ async function runAgents(condition, meta) {
     const smText = smResponse.text;
     const smOracle = evaluateSmOracle(smText);
 
-    const sprintId = smOracle.parsed?.sprint_id || 'GREIAS-LAB-S01';
+    const sprintId = smOracle.parsed?.sprint_id || 'GRAIAS-LAB-S01';
 
     // 3. Flow 3: Ênio (Dev)
     console.log(`\n[Flow 3] Sending sprint plan to Ênio (Dev) for endpoint simulation [${AGENT_MODELS.dev}]...`);
@@ -124,7 +124,7 @@ async function runAgents(condition, meta) {
       },
     });
     const devText = devResponse.text;
-    console.log('\n💬 Response from Ênio (Dev):\n', devText);
+    console.log('\n📩 Response from Ênio (Dev):\n', devText);
 
     const devOracle = evaluateDevOracle(devText, condition);
     const devJson = devOracle.parsed;
@@ -136,7 +136,7 @@ async function runAgents(condition, meta) {
       devJson,
     });
 
-    console.log('\n🔎 [Test Oracle Summary]');
+    console.log('\n⚖️ [Test Oracle Summary]');
     console.log(` Run ID: ${runId}`);
     console.log(` Pênfredo (PO): ${poOracle.passed ? 'PASS' : `MISMATCH -> ${poOracle.issues.join(' | ')}`}`);
     console.log(` Dino (SM): ${smOracle.passed ? 'PASS' : `MISMATCH -> ${smOracle.issues.join(' | ')}`}`);
@@ -187,7 +187,7 @@ async function runAgents(condition, meta) {
       },
     };
   } catch (error) {
-    console.error('❌ Error executing Lab Gréias pipeline:', error.message);
+    console.error('❌ Error executing Graias Lab pipeline:', error.message);
     return {
       runId,
       caseId,

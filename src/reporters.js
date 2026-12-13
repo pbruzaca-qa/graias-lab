@@ -32,7 +32,7 @@ function saveEvidenceReport(runResults, targetLabel, filename, evidenceDirOverri
   const filePath = path.join(evidenceDir, filename);
 
   const lines = [];
-  lines.push(`# Lab Gréias — Execution & Oracle Evidence Report`);
+  lines.push(`# Graias Lab - Execution & Oracle Evidence Report`);
   lines.push('');
   lines.push(`- **Generated at:** ${new Date().toISOString()}`);
   lines.push(
@@ -66,7 +66,7 @@ function saveEvidenceReport(runResults, targetLabel, filename, evidenceDirOverri
   runResults.forEach((item, idx) => {
     lines.push(`---`);
     lines.push('');
-    lines.push(`## Run ${idx + 1}: \`${item.caseId}\` (${item.mode}) — \`${item.runId}\``);
+    lines.push(`## Run ${idx + 1}: \`${item.caseId}\` (${item.mode}) - \`${item.runId}\``);
     lines.push('');
     lines.push(`- **Timestamp:** ${item.timestamp}`);
     lines.push(`- **Status:** ${item.status || item.verdict}`);
@@ -118,7 +118,7 @@ function saveEvidenceReport(runResults, targetLabel, filename, evidenceDirOverri
   });
 
   fs.writeFileSync(filePath, lines.join('\n'), 'utf8');
-  console.log(`📝 [Evidence] Report saved to docs/evidence/${filename} (${runResults.length} run(s))`);
+  console.log(`📄 [Evidence] Report saved to docs/evidence/${filename} (${runResults.length} run(s))`);
   return filePath;
 }
 

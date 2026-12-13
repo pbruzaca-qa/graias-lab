@@ -1,4 +1,4 @@
-# BUG-PAY-001 — Improper HTTP 200 / Unhandled HTTP 500 Under `race_condition` Simulation
+# BUG-PAY-001 - Improper HTTP 200 / Unhandled HTTP 500 Under `race_condition` Simulation
 
 ## Metadata
 - **Record ID:** `BUG-PAY-001`
@@ -15,17 +15,17 @@
 ## Description
 Under high-concurrency simulation (`race_condition`), the simulated backend developer agent fails to enforce concurrency locking or idempotent rejection (`HTTP 409 Conflict` or `HTTP 422 Unprocessable Entity`):
 
-- **Stage 1 — Legacy Kinetic Phase (Google Sheets `Legacy_Kinetic` Rows 5 & 7):** Returned a silent false-positive `HTTP 200` with `"Pagamento processado com sucesso."`, exposing a classic double-spend risk.
-- **Stage 2 — Pre-v1.1 Deterministic Retest (Google Sheets `Lab-G-Test` Row 19, `27/11/2026`):** Under updated prompt rules (`enio_dev.txt`), the endpoint no longer returned a silent `200`, but crashed into an unhandled `HTTP 500` (`"Internal Server Error: A race condition was triggered, leading to an unhandled state during concurrent transaction processing."`).
-- **Stage 3 — Initial Exploratory Multi-Model Run (`docs/evidence/run-2026-11-27T17-15-00_exploratory.md`):** Under the `15%` exploratory Dev fault margin (`gemini-3.6-flash`), Ênio reproduced the silent `HTTP 200` (`"Payment processed without pessimistic lock. Potential duplicate transaction."`), caught automatically as `MISMATCH` by the JavaScript Test Oracle.
-- **Stage 4 — Standardized `v1.1` Campaign (`Lab-Greias`, `2026-11-27` to `2026-12-05`, `100` Verified Runs):** Across the full `100`-run telemetry series, `race_condition` accounted for all **`10` Critical Defects**:
+- **Stage 1 - Legacy Kinetic Phase (Google Sheets `Legacy_Kinetic` Rows 5 & 7):** Returned a silent false-positive `HTTP 200` with `"Pagamento processado com sucesso."`, exposing a classic double-spend risk.
+- **Stage 2 - Pre-v1.1 Deterministic Retest (Google Sheets `Lab-G-Test` Row 19, `27/11/2026`):** Under updated prompt rules (`enio_dev.txt`), the endpoint no longer returned a silent `200`, but crashed into an unhandled `HTTP 500` (`"Internal Server Error: A race condition was triggered, leading to an unhandled state during concurrent transaction processing."`).
+- **Stage 3 - Initial Exploratory Multi-Model Run (`docs/evidence/run-2026-11-27T17-15-00_exploratory.md`):** Under the `15%` exploratory Dev fault margin (`gemini-3.6-flash`), Ênio reproduced the silent `HTTP 200` (`"Payment processed without pessimistic lock. Potential duplicate transaction."`), caught automatically as `MISMATCH` by the JavaScript Test Oracle.
+- **Stage 4 - Standardized `v1.1` Campaign (`Graias-Lab`, `2026-11-27` to `2026-12-05`, `100` Verified Runs):** Across the full `100`-run telemetry series, `race_condition` accounted for all **`10` Critical Defects**:
   - **Deterministic `PAY-004` (`5/5 MISMATCH`):** `RUN-20261127-185305-04`, `RUN-20261127-191203-03`, `RUN-20261130-193953-04`, `RUN-20261201-232547-04`, and `RUN-20261202-153320-04` all returned `HTTP 200` without concurrency/idempotency locking (`severity: critical`, classified as `race_condition` or `multi_layer_defect`).
   - **Exploratory Concurrency Injections (`5 MISMATCH`):** `RUN-20261201-234402-04`, `RUN-20261201-235501-02`, `RUN-20261202-233944-01`, `RUN-20261204-014154-07`, and `RUN-20261205-020606-16` likewise returned `HTTP 200` under `race_condition` (`severity: critical`).
 
 ---
 
 ## Context & Scope Limits
-This defect documents simulated agent behavior in **Lab Gréias** (`lab-greias`). It demonstrates QA triage, contract validation, and concurrency risk modeling — it does not represent a failure in a live production banking API.
+This defect documents simulated agent behavior in **Graias Lab** (`graias-lab`). It demonstrates QA triage, contract validation, and concurrency risk modeling - it does not represent a failure in a live production banking API.
 
 ---
 

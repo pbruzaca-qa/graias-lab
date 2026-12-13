@@ -4,6 +4,9 @@
 credentials.json
 *-credentials.json
 
+# Personal local audit checklist
+auditoria.md
+
 # Node.js dependencies
 node_modules/
 npm-debug.log*
