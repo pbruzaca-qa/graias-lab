@@ -1,103 +1,69 @@
-# Graias Lab - Orquestrador Multiagente de Simulação de QA
+# Graias Lab — Orquestrador Multiagente de Simulação de QA
 
-🌐 **Idioma:** [English](./README.md) | Português (Brasil)
+🌐 **Idioma:** [English](./README.md) | **Português (Brasil)**
 
 [![CI](https://github.com/pbruzaca-qa/graias-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/pbruzaca-qa/graias-lab/actions/workflows/ci.yml)
 
-> Laboratório educacional de QA. Todas as personas, fluxos de pagamento, payloads e simulações de defeitos são 100% fictícios.
+> **Aviso de Simulação:** Todas as personas, fluxos de pagamento, payloads e simulações de defeitos são 100% fictícios.
 
-Orquestrador CLI em Node.js (`v1.3.1`) que simula um ciclo completo de entrega de software fintech com três agentes de IA (**Pênfredo**, **Dino** e **Ênio**), **Test Oracle** determinístico em JavaScript, injeção de falhas Shift-Left, telemetria no Google Sheets (`A:O`), evidências incrementais em Markdown, testes unitários (`node:test`), CI no GitHub Actions e dashboard ao vivo no **Looker Studio**.
+Orquestrador CLI em Node.js (`v1.3.1`) que simula um ciclo de entrega fintech com três agentes de IA (**Pênfredo**, **Dino**, **Ênio**), **Test Oracles** determinísticos em JS, injeção de falhas Shift-Left, telemetria no Google Sheets (`A:O`), evidências em Markdown, `node:test` e dashboard ao vivo no **Looker Studio**.
 
-**Dashboard de Telemetria ao Vivo:** [Graias Lab - Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
+**Dashboard de Telemetria ao Vivo:** [Graias Lab — Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
 
 [![Graias Lab - Dashboard Multi-Agent QA & Test Oracle](docs/assets/looker-studio-dashboard.png)](https://datastudio.google.com/s/tE15i_iLrFY)
 
-*Clique na prévia acima para abrir o relatório interativo no Looker Studio (com filtros, cross-filtering e links clicáveis para as evidências no GitHub).*
+---
+
+## Ecossistema de Portfólio (Graias Lab ↔ Graias Fintech)
+
+1. **Fase 1 — `graias-lab` (Este Repositório):** Modelagem SDLC, injeção Shift-Left, Test Oracles JSON/HTTP, telemetria e triagem de QA (`BUG-PAY-001`).
+2. **Fase 2 — [`graias-fintech`](https://github.com/pbruzaca-qa/graias-fintech) ([App ao Vivo](https://graias-fintech.vercel.app)):** Banco digital simulado *full-stack* (Next.js, 13 rotas REST, Chaos Monkey e CI com Newman/Playwright/k6).
 
 ---
 
-## Contexto de Portfólio (Graias Lab ↔ GRAIAS Fintech)
+## Pipeline Multiagente e KPIs da Campanha
 
-1. **Fase 1 - `graias-lab` (Este Repositório):** Modelagem de processo SDLC, validação de requisitos e massa de dados, injeção Shift-Left, asserções de contrato JSON/HTTP (Test Oracle), telemetria e triagem rigorosa de QA (`BUG-PAY-001`).
-2. **Fase 2 - [GRAIAS Fintech QA](https://github.com/pbruzaca-qa/graias-fintech-qa) ([App ao Vivo](https://graias-fintech-qa.vercel.app)):** SUT fintech full-stack independente (Next.js, 13 endpoints REST, ledger em centavos inteiros, Chaos Monkey e CI com Newman, Playwright e k6).
-
----
-
-## KPIs da Campanha (`GRAIAS-LAB-S01`, Executada na `v1.1.0`, `2026-11-27` a `2026-12-05`)
-
-> **Nota de Transparência entre Versões:** O conjunto oficial de `100` execuções abaixo foi gerado na `v1.1.0`. O motor atual está na **`v1.3.1`** (módulos em `src/`, aba configurável por ambiente, CI/CD e documentação bilíngue) com **100% de compatibilidade** com o esquema `A:O` e o Looker Studio.
-
-| Métrica | Valor | Observações |
-| --- | --- | --- |
-| **Total de Execuções Verificadas** | `100` | `55` determinísticas (`5` × `11` cenários) + `45` exploratórias |
-| **Taxa de Aprovação do Oracle** | `59%` | `59 PASS` (`43` determinísticas + `16` exploratórias) |
-| **Divergências do Oracle (`MISMATCH`)** | `41` | `12` determinísticas + `29` exploratórias |
-| **Falhas Injetadas (`Bug Triggered? = Yes`)** | `23` | `PAY-003`/`PAY-004` controlados + injeções exploratórias |
-| **Defeitos Críticos** | `10` | Falhas de concorrência sem lock / multicamadas (`race_condition`) |
-
-Veja a análise completa (`HTTP 200 ≠ Comportamento Válido`, `100` runs vs. `32` arquivos `.md` e distribuição de defeitos) em [`docs/CAMPAIGN_REPORT.md`](./docs/CAMPAIGN_REPORT.md).
-
----
-
-## Arquitetura Multiagente (`v1.3.1`)
-
-| Agente | Papel | Prompt de Sistema | Modelo Padrão | Margem de Falha Exploratória |
+| Agente | Papel | Prompt de Sistema | Modelo Padrão | Falha Exploratória (`15%`) |
 | --- | --- | --- | --- | --- |
-| **Pênfredo** | Product Owner (PO) | `prompts/penfredo_po.txt` | `gemini-3.1-flash-lite` | `15%` (omite regras de negócio ou critérios) |
-| **Dino** | Scrum Master & Massa de Dados (SM) | `prompts/dino_sm.txt` | `gemini-3.5-flash-lite` | `15%` (endpoint errado ou payload inválido) |
-| **Ênio** | Desenvolvedor Backend Simulado | `prompts/enio_dev.txt` | `gemini-3.6-flash` | `15%` (`race_condition` ou `webhook_timeout`) |
+| **Pênfredo** | Product Owner (PO) | `prompts/penfredo_po.txt` | `gemini-3.1-flash-lite` | Omite regras de negócio ou critérios de aceite |
+| **Dino** | Scrum Master & Massa (SM) | `prompts/dino_sm.txt` | `gemini-3.5-flash-lite` | Endpoint errado ou payload de sucesso inválido |
+| **Ênio** | Desenvolvedor Backend | `prompts/enio_dev.txt` | `gemini-3.6-flash` | Injeta `race_condition` ou `webhook_timeout` |
 
-Detalhes dos módulos em `src/`, Test Oracles, Batch Guard e evolução `v1.1.0 → v1.3.1` em [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
-
----
-
-## Início Rápido e CLI Essencial
-
-**Pré-requisitos:** Node.js (`v24.21.0` LTS), `GEMINI_API_KEY` e, opcionalmente, `credentials.json` + `GOOGLE_SHEETS_SPREADSHEET_ID` para gravação no Sheets.
-
-```bash
-git clone https://github.com/pbruzaca-qa/graias-lab.git
-cd graias-lab
-npm install
-```
-
-Crie o arquivo `.env` na raiz:
-```env
-GEMINI_API_KEY=sua_chave_gemini_aqui
-GOOGLE_SHEETS_SPREADSHEET_ID=id_da_sua_planilha_aqui
-# GOOGLE_SHEETS_TAB_NAME=Graias-Lab
-# EVIDENCE_BASE_URL=https://github.com/pbruzaca-qa/graias-lab/blob/main/docs/evidence
-```
-
-Valide sintaxe e rode os testes unitários offline (zero gasto de cota):
-```bash
-npm run check
-npm test
-```
-
-Comandos essenciais da CLI *(no Windows PowerShell, use `npm.cmd`)*:
-```bash
-node index.js # Execução exploratória única
-node index.js PAY-004 # Cenário determinístico único (PAY-001 a PAY-011)
-node index.js exploratory:8 65 # Lote exploratório (intervalo de 65s)
-node index.js all 65 # Suíte determinística completa (PAY-001 a PAY-011)
-```
+**Campanha `GRAIAS-LAB-S01` (`v1.1.0`, `2026-11-27`–`2026-12-05`):** `100` execuções verificadas (`55` determinísticas + `45` exploratórias) · **59% Oracle Pass** (`59 PASS` / `41 MISMATCH`) · `23` falhas injetadas · `10` defeitos críticos (`BUG-PAY-001`). *100% compatível com a `v1.3.1`.*
 
 ---
 
-## Índice de Documentação e Artefatos de QA
+## Portões de Qualidade Automatizados
 
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) - Arquitetura modular em `src/`, Test Oracles, Batch Guard, histórico `v1.1.0 → v1.3.1` e curiosidades
-- [`docs/CAMPAIGN_REPORT.md`](./docs/CAMPAIGN_REPORT.md) - Relatório completo da campanha `GRAIAS-LAB-S01` (`100` runs), achados e auditoria de evidências
-- [`docs/test-cases/test-cases-catalog.md`](./docs/test-cases/test-cases-catalog.md) - Matriz rastreável (`PAY-001`–`PAY-011`) e regras exploratórias
-- [`docs/bugs/bugs-log.md`](./docs/bugs/bugs-log.md) - Log central de triagem separando falhas controladas de defeitos reais
-- [`docs/bugs/BUG-PAY-001.md`](./docs/bugs/BUG-PAY-001.md) - Relatório detalhado do defeito de concorrência (`PAY-004`)
-- [`docs/evidence/`](./docs/evidence) - Relatórios Markdown de execução e Test Oracle (`32` arquivos `.md`)
-- [`docs/assets/looker-studio-dashboard.png`](./docs/assets/looker-studio-dashboard.png) - Prévia do dashboard no Looker Studio
-- [`tests/oracle.test.js`](./tests/oracle.test.js) · [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) - Suíte offline (`node:test`, `9` testes) e CI no GitHub Actions
+| Suíte | Ferramenta | Cobertura | Workflow & Alvo |
+| --- | --- | --- | --- |
+| **Verificação Estática e Sintaxe** | `Node.js 24` (`node --check`) | Validação de sintaxe em `index.js`, todos os `6` módulos `src/*.js` e `tests/oracle.test.js` (`0` cota de API gasta) | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (`npm run check`) |
+| **Suíte Unitária do Test Oracle** | Nativo `node:test` | **9 testes unitários offline** validando Oracles de PO/SM/Dev, divergências e classificação de falhas | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (`tests/oracle.test.js`) |
 
 ---
 
-## Licença
+## Início Rápido
 
-Licenciado sob a **GNU General Public License v3.0 (GPLv3)** - consulte [`LICENSE`](./LICENSE).
+```bash
+git clone https://github.com/pbruzaca-qa/graias-lab.git && cd graias-lab && npm install
+npm run check && npm test # Verificação offline (0 gasto de cota)
+node index.js # Execução exploratória Shift-Left única
+node index.js PAY-004 # Cenário determinístico único (PAY-001..PAY-011)
+node index.js all 65 # Suíte determinística completa (intervalo de 65s)
+```
+
+*Requer `GEMINI_API_KEY` no `.env` para execuções ao vivo (`GOOGLE_SHEETS_SPREADSHEET_ID` opcional). No Windows PowerShell, use `npm.cmd`.*
+
+---
+
+## Documentação
+
+> A documentação técnica detalhada do repositório é mantida em inglês.
+
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Arquitetura em `src/`, Test Oracles, Batch Guard, histórico `v1.1.0 → v1.3.1` e lore (EN)
+- [`docs/CAMPAIGN_REPORT.md`](./docs/CAMPAIGN_REPORT.md) — Achados da campanha `GRAIAS-LAB-S01` (`100` runs), distribuição e auditoria de evidências (EN)
+- [`docs/test-cases/test-cases-catalog.md`](./docs/test-cases/test-cases-catalog.md) — Matriz rastreável (`PAY-001`–`PAY-011`) e regras exploratórias (EN)
+- [`docs/bugs/bugs-log.md`](./docs/bugs/bugs-log.md) & [`docs/bugs/BUG-PAY-001.md`](./docs/bugs/BUG-PAY-001.md) — Log de triagem e relatório do defeito `race_condition` (EN)
+- [`docs/evidence/`](./docs/evidence) · [`tests/oracle.test.js`](./tests/oracle.test.js) — `32` relatórios de evidência em Markdown e suíte offline `node:test`
+- [`README.md`](./README.md) — English version of this documentation
+- [`LICENSE`](./LICENSE) — GNU General Public License v3.0 (`GPLv3`)

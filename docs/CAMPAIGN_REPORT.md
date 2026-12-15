@@ -1,8 +1,8 @@
-# Standardized Campaign Report (`GRAIAS-LAB-S01`) - Graias Lab
+# Graias Lab — Standardized Campaign Report (`GRAIAS-LAB-S01`)
 
-> **Audit & Rebranding Transparency Note:** The `100`-run dataset below was executed on engine **`v1.1.0`** between **`2026-11-27` and `2026-12-05`**. Following the repository rebranding to **`graias-lab`** (**Graias Lab**), project identifiers (`Graias-Lab` tab, `GRAIAS-LAB-S01`, and `graias-lab` evidence links) were unified across documentation and telemetry while preserving 100% of original timestamps, `run_id` values, HTTP statuses, and Oracle verdicts.
+> **Audit & Rebranding Transparency Note:** The `100`-run dataset below was executed on engine **`v1.1.0`** between **`2026-11-27` and `2026-12-05`**. Following the repository standardization to **`graias-lab`** (**Graias Lab**), project identifiers (`Graias-Lab` tab, `GRAIAS-LAB-S01`, and `graias-lab` evidence links) were unified across documentation and telemetry while preserving 100% of original timestamps, `run_id` values, HTTP statuses, and Oracle verdicts.
 
-**Live Dashboard:** [Graias Lab - Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
+**Live Telemetry Dashboard:** [Graias Lab — Multi-Agent QA & Test Oracle (Looker Studio)](https://datastudio.google.com/s/tE15i_iLrFY)
 
 ---
 
@@ -43,9 +43,9 @@
 
 ---
 
-## 4. Trivia & Campaign Context
+## Trivia & Campaign Context
 
-- **From a Smartphone in Termux to an Auditable Dataset:** The origins of this lab date back to a period without access to a computer, when the entire initial flow and earliest exploratory runs were coded and executed directly on an Android phone using **Termux**. Telemetry discipline started right there, before evolving into the standardized `100`-run dataset and the modular `v1.3.1` engine.
-- **Outsmarting the Graeae (Why Patience Matters in `GRAIAS-LAB-S01`):** In the myth of Perseus, the hero could not rush the Graeae; he had to wait for the exact moment one sister handed control to the next to extract the clues he needed. Running the `100`-run campaign demanded the same discipline: waiting through sequential turns (`PO → SM → Dev`) and inspecting every intermediate payload exposed subtle requirement omissions (`po_requirement_defect`) and concurrency failures (`PAY-004`) that a superficial check on the final status alone would have missed.
-- **Why `19` Runs Became the Batch Limit:** Each of the three agents runs on a distinct Gemini model (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, and `gemini-3.6-flash`), and the Free Tier ceiling observed during campaign collection caps each model at `20` requests per day (RPD) — any call from the `21st` request onward triggers a quota error (`HTTP 429`). Setting `MAX_BATCH_RUNS = 19` with `65s` pacing was a deliberate safety buffer, reserving `1` spare request per model for ad-hoc runs or emergency checks.
-- **Natural Ecosystem Expansion:** The lessons learned while auditing these sequential agent handoffs drove the expansion of the ecosystem into **GRAIAS Fintech QA**, an independent full-stack simulated digital bank built for testing under real REST API, browser E2E, and k6 load conditions.
+- **From Termux to an Auditable Dataset:** The earliest flow and exploratory runs were authored and executed on an Android smartphone via **Termux**, establishing the initial telemetry structure before migrating to the standardized `100`-run dataset and the modular `v1.3.1` engine.
+- **Observing the Handoff (Sequential Turns in `GRAIAS-LAB-S01`):** In Greek mythology, Perseus waits for the exact moment one Graea passes control to the next to intercept the information he needs. In `GRAIAS-LAB-S01`, running sequential turns (`PO → SM → Dev`) and validating every intermediate payload exposed upstream requirement omissions (`po_requirement_defect`) and concurrency failures (`PAY-004`) that final-status checks alone would have missed.
+- **Why `19` Runs Became the Batch Limit:** Each of the three agents runs on a distinct Gemini model (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, and `gemini-3.6-flash`), and the Free Tier ceiling observed during campaign collection caps each model at `20` requests per day (RPD) — any call from the `21st` request onward triggers a quota error (`HTTP 429`). Setting `MAX_BATCH_RUNS = 19` with `65s` pacing provides a `1`-request operational margin per model for ad-hoc runs or diagnostic checks.
+- **Phase 2 Ecosystem Expansion:** Auditing these sequential agent handoffs led directly to the Phase 2 companion project in the ecosystem, [**Graias Fintech**](https://github.com/pbruzaca-qa/graias-fintech), an independent full-stack simulated digital bank built for live REST contract, browser E2E, session-isolation, and k6 load testing.

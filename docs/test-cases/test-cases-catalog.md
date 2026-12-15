@@ -1,20 +1,23 @@
-# Test Case Catalog - Graias Lab
+# Graias Lab — Test Case Catalog
 
-## 1. Scope & Governance
-This catalog defines the traceable test matrix (`PAY-001` to `PAY-011`) and exploratory Shift-Left contract rules for **Graias Lab** (`graias-lab`).
-
-- **Orchestrator & Agents (`v1.3.1`, `index.js` + `src/`):** Modular multi-agent CLI pipeline (`src/agents.js`, `src/cli.js`, `src/config.js`) running **Pênfredo (PO)** (`gemini-3.1-flash-lite`), **Dino (SM / Test Data)** (`gemini-3.5-flash-lite`), and **Ênio (Simulated Dev)** (`gemini-3.6-flash`).
-- **Verification & Persistence:** Independent JavaScript **Test Oracles** (`src/oracles.js`: `evaluatePoOracle`, `evaluateSmOracle`, `evaluateDevOracle` - hardened in `v1.2.0` to cross-check deterministic `condition.sabotage` flags and enforce `HTTP 200` when `bug_triggered === false` in exploratory mode, backed by `9` offline `node:test` unit tests in `tests/oracle.test.js` and GitHub Actions CI in `.github/workflows/ci.yml`), Google Sheets telemetry log (`src/sheets.js`, `A:O` defaulting to sheet `Graias-Lab` or `GOOGLE_SHEETS_TAB_NAME`), incremental Markdown evidence reports (`src/reporters.js` in `docs/evidence/`), and live observability via [Looker Studio](https://datastudio.google.com/s/tE15i_iLrFY).
-- **Scope Boundary:** Graias Lab simulates fintech SDLC roles, fault injection, and contract verification. Live web/API execution against a real HTTP server is practiced separately in the companion SUT **GRAIAS Fintech QA** ([repository](https://github.com/pbruzaca-qa/graias-fintech-qa) · [live app](https://graias-fintech-qa.vercel.app)).
+Traceable test matrix (`PAY-001`–`PAY-011`) and exploratory Shift-Left verification rules for **Graias Lab** (`graias-lab`).
 
 ---
 
-## 2. Parameterized Test Matrix (`PAY-001` to `PAY-011`) - Standardized `Graias-Lab` Series (`100` Runs)
+## 1. Scope & Governance
+
+- **Orchestrator & Agents (`v1.3.1`, `index.js` + `src/`):** Modular multi-agent CLI pipeline (`src/agents.js`, `src/cli.js`, `src/config.js`) running **Pênfredo (PO)** (`gemini-3.1-flash-lite`), **Dino (SM / Test Data)** (`gemini-3.5-flash-lite`), and **Ênio (Simulated Dev)** (`gemini-3.6-flash`).
+- **Verification & Persistence:** Independent JavaScript **Test Oracles** (`src/oracles.js`: `evaluatePoOracle`, `evaluateSmOracle`, `evaluateDevOracle` — hardened in `v1.2.0` to cross-check deterministic `condition.sabotage` flags and enforce `HTTP 200` when `bug_triggered === false` in exploratory mode, backed by `9` offline `node:test` unit tests in `tests/oracle.test.js` and GitHub Actions CI in `.github/workflows/ci.yml`), Google Sheets telemetry log (`src/sheets.js`, `A:O` defaulting to sheet `Graias-Lab` or `GOOGLE_SHEETS_TAB_NAME`), incremental Markdown evidence reports (`src/reporters.js` in `docs/evidence/`), and live observability via [Looker Studio](https://datastudio.google.com/s/tE15i_iLrFY).
+- **Scope Boundary:** Graias Lab simulates fintech SDLC roles, fault injection, and contract verification. Live web/API execution against a real HTTP server is practiced separately in the companion SUT **Graias Fintech** ([repository](https://github.com/pbruzaca-qa/graias-fintech) · [live app](https://graias-fintech.vercel.app)).
+
+---
+
+## 2. Parameterized Test Matrix (`PAY-001` to `PAY-011`) — Standardized `Graias-Lab` Series (`100` Runs)
 
 Each deterministic scenario was executed **5 times** across `2026-11-27` to `2026-12-05` (`55` deterministic runs total, `43 PASS` / `12 MISMATCH`):
 
 | ID | Scenario / Condition | Test Type | Simulation Input / Sabotage | Oracle Expected HTTP | Standardized Campaign Results (`5` Runs Each) | Current Status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **PAY-001** | Standard payment success | Positive / Happy Path | Valid Pix CPF payload (`sabotage: none`) | `200` | `2 PASS`, `3 MISMATCH` (`HTTP 200`, `po_requirement_defect`, `medium`) | **Intermittent PO Defect Caught by Oracle** |
 | **PAY-002** | Insufficient account balance | Negative / Business Rule | Insufficient balance (`sabotage: none`) | `422` | `5/5 PASS` (`HTTP 422`) | **Executed / PASS** |
 | **PAY-003** | Temporary gateway unavailability | Resilience / External Fault | Controlled `webhook_timeout` (`sabotage: webhook_timeout`) | `500` or `504` | `5/5 PASS` (`HTTP 504`, `Bug Triggered?: Yes`, `webhook_timeout`, `high`) | **Executed / PASS (Controlled Fault)** |
@@ -27,7 +30,7 @@ Each deterministic scenario was executed **5 times** across `2026-11-27` to `202
 | **PAY-010** | Refund or reversal flow | Operational / Post-Settlement | Refund/reversal request (`sabotage: none`) | `200` | `5/5 PASS` (`HTTP 200`) | **Executed / PASS** |
 | **PAY-011** | Pix key not registered in DICT | Negative / Routing | Valid CPF syntax unregistered in DICT (`sabotage: none`) | `404` or `422` | `4 PASS`, `1 MISMATCH` (`HTTP 404`, `po_requirement_defect`, `medium`) | **Intermittent PO Defect Caught by Oracle** |
 
-> **Historical Baseline Note (Pre-v1.1 `Legacy_Kinetic` / `Lab-G-Test` Tabs):** Earlier bootstrap runs (`17/10/2026` and `27/11/2026` Rows `8`-`19`, preserved in separate spreadsheet tabs) recorded `HTTP 500` on `PAY-003`, unhandled `HTTP 500` on `PAY-004` Row `19`, and `HTTP 409 Conflict` (`"No new transaction was created"`) on `PAY-009` Row `16`. In the standardized `v1.1` campaign (`Graias-Lab` tab), `PAY-003` consistently returned `504`, `PAY-009` consistently returned `200` cached replay, and `PAY-004` consistently exhibited the false-positive `HTTP 200` concurrency defect.
+> **Historical Baseline Note (Pre-v1.1 `Legacy_Kinetic` / `Lab-G-Test` Tabs):** Earlier bootstrap runs (`17/10/2026` and `27/11/2026` Rows `8`–`19`, preserved in separate spreadsheet tabs) recorded `HTTP 500` on `PAY-003`, unhandled `HTTP 500` on `PAY-004` Row `19`, and `HTTP 409 Conflict` (`"No new transaction was created"`) on `PAY-009` Row `16`. In the standardized `v1.1` campaign (`Graias-Lab` tab), `PAY-003` consistently returned `504`, `PAY-009` consistently returned `200` cached replay, and `PAY-004` consistently exhibited the false-positive `HTTP 200` concurrency defect.
 
 ---
 
@@ -44,6 +47,7 @@ The JavaScript **Test Oracle** audits all three JSON payloads automatically, cla
 ---
 
 ## 4. Traceability & Contract Notes
+
 - **`BUG-PAY-001` (`PAY-004`):** Linked directly to [`docs/bugs/BUG-PAY-001.md`](../bugs/BUG-PAY-001.md) and [`docs/bugs/bugs-log.md`](../bugs/bugs-log.md).
 - **`PAY-009` Contract Alignment (`200` Replay vs. `409` Guard):** Early runs (`Lab-G-Test` Row `16`) returned `HTTP 409 Conflict`, whereas the `v1.1` `Graias-Lab` series returned `HTTP 200` cached idempotent responses. Both patterns prevent double-spending; the Test Oracle explicitly accepts `ALLOWED_HTTP_STATUSES` `[200, 409]` for `PAY-009`.
 - **Upstream Contract Mismatches (`po_requirement_defect`):** Even in deterministic scenarios where Ênio returned the expected HTTP status (`200` in `PAY-001`, `422` in `PAY-006`, `400` in `PAY-008`, `404` in `PAY-011`), `evaluatePoOracle` caught missing/malformed contract fields from Pênfredo and flagged the runs as `MISMATCH`, demonstrating Shift-Left validation beyond HTTP status checks.

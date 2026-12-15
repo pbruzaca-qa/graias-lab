@@ -1,4 +1,8 @@
-# Architecture & Engineering Evolution - Graias Lab
+# Graias Lab — Architecture & Engineering Evolution
+
+Status and scope overview for the modular **Graias Lab** (`graias-lab`) CLI orchestrator (`v1.3.1`).
+
+---
 
 ## 1. Overview & Module Layout (`v1.3.1`)
 
@@ -55,9 +59,9 @@ The Test Oracle layer acts as an independent contract auditor:
 
 ---
 
-## 5. Trivia & Architecture Lore
+## Trivia & Ecosystem Lore
 
-- **Built from Scratch on a Smartphone (Termux → Modular CI):** Without access to a computer at the start of development, the entire core logic, initial prompts, and orchestrator prototype (*Kinetic Orchestrator*) were written, debugged, and executed from scratch on a smartphone via **Android/Termux**, before migrating to a modular Windows/Node.js setup with GitHub Actions CI.
-- **One Shared Tooth (Sequential Turns):** In Greek mythology, the three Graeae (*Pênfredo*, *Dino*, and *Ênio*) shared a single tooth and a single eye. Inside **Graias Lab**, the engine's core constraint mirrors that shared tooth: only one agent can "speak" at a time, strictly waiting for the previous sister's output (`PO → SM → Dev`) before taking its turn in the pipeline. *(Note: The "shared eye" concept later inspired the visual and observability layer of the independent companion project and natural ecosystem expansion, **GRAIAS Fintech QA**.)*
-- **Born Old (CLI-First by Design):** According to myth, the Graeae were born old and gray-haired — carrying deep structural wisdom without youthful vanity. Likewise, **Graias Lab** was intentionally engineered as a pure, straight-to-the-point CLI orchestrator rather than a polished web UI. All the complexity lives in deterministic contracts, JSON schemas, and audit logs.
-- **Playing Perseus Against the Pipeline:** Just as Perseus had to patiently watch the Graeae pass their single tooth from hand to hand to intercept the truth, the QA engineer (and the deterministic JavaScript **Test Oracle**) must wait for each turn to finish, auditing every handoff to uncover clues and hidden defects (`MISMATCH` and `BUG-PAY-001`) masked behind friendly `HTTP 200` responses.
+- **From a Smartphone in Termux to Modular CI:** Without access to a computer at the start of development, the core logic, initial prompts, and earliest prototype (*Kinetic Orchestrator*) were written, debugged, and executed from scratch on an Android smartphone via **Termux** before evolving into a modular Node.js setup with GitHub Actions CI.
+- **One Shared Tooth (`PO → SM → Dev` Sequential Turns):** In Greek mythology, the three Graeae (*Pênfredo*, *Dino*, and *Ênio*) shared a single tooth and a single eye. **Graias Lab** mirrors that shared tooth: only one sister can speak at a time, forcing each stage (`Pênfredo → Dino → Ênio`) to wait for the previous handoff—while the "shared eye" concept sparked the natural Phase 2 expansion of the ecosystem, [**Graias Fintech**](https://github.com/pbruzaca-qa/graias-fintech).
+- **Born Old (CLI-First by Design):** According to myth, the Graeae were born old and gray-haired, carrying ancient pragmatism without vanity. Likewise, **Graias Lab** was engineered as a raw, headless CLI orchestrator rather than a polished web UI—keeping all complexity inside JSON schemas, deterministic Test Oracles, and audit trails.
+- **Playing Perseus Against the Pipeline:** Just as Perseus patiently watched the Graeae pass their single tooth from hand to hand until he could intercept the truth, the QA engineer and the deterministic Test Oracle must inspect every intermediate handoff to catch hidden defects (`MISMATCH` and `BUG-PAY-001`) masked behind friendly `HTTP 200` responses—setting the stage for the interactive banking chapter in **Graias Fintech**.
