@@ -23,10 +23,194 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
+        id: install_deps
         run: npm ci
 
       - name: Run syntax checks
-        run: npm run check
+        id: syntax_check
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check 2>&1 | tee /tmp/syntax-check.log
 
       - name: Run offline unit tests
-        run: npm test
+        id: unit_tests
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test -- --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=/tmp/test-results.tap 2>&1 | tee /tmp/unit-tests.log
+
+      - name: Publish CI Step Summary
+        if: always()
+        env:
+          INSTALL_OUTCOME: ${{ steps.install_deps.outcome }}
+          SYNTAX_OUTCOME: ${{ steps.syntax_check.outcome }}
+          TESTS_OUTCOME: ${{ steps.unit_tests.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+          if (!summaryPath) process.exit(0);
+
+          const installOutcome = process.env.INSTALL_OUTCOME || 'skipped';
+          const syntaxOutcome = process.env.SYNTAX_OUTCOME || 'skipped';
+          const testsOutcome = process.env.TESTS_OUTCOME || 'skipped';
+          const runUrl = process.env.RUN_URL || '';
+          const shortSha = (process.env.COMMIT_SHA || '').slice(0, 7);
+          const refName = process.env.REF_NAME || 'main';
+          const eventName = process.env.EVENT_NAME || 'push';
+          const repoName = process.env.REPO_NAME || 'pbruzaca-qa/graias-lab';
+
+          const readSafe = (filePath) => {
+            try {
+              return fs.readFileSync(filePath, 'utf8');
+            } catch {
+              return '';
+            }
+          };
+
+          const formatOutcome = (outcome) => {
+            if (outcome === 'success') return '✅ Passed';
+            if (outcome === 'failure') return '❌ Failed';
+            if (outcome === 'cancelled') return '⚠️ Cancelled';
+            return '⏭️ Skipped';
+          };
+
+          const tapContent = readSafe('/tmp/test-results.tap');
+          const tapLines = tapContent.split(/\r?\n/);
+
+          const tests = [];
+          for (let i = 0; i < tapLines.length; i++) {
+            const match = tapLines[i].match(/^(ok|not ok)\s+(\d+)\s+-\s+(.+)$/);
+            if (!match) continue;
+
+            const status = match[1] === 'ok' ? 'PASS' : 'FAIL';
+            const index = Number(match[2]);
+            const name = match[3].trim();
+            let durationMs = null;
+
+            if (tapLines[i + 1] && tapLines[i + 1].trim() === '---') {
+              for (let j = i + 2; j < tapLines.length; j++) {
+                const line = tapLines[j].trim();
+                if (line === '...') break;
+                const durMatch = line.match(/^duration_ms:\s*([\d.]+)/);
+                if (durMatch) {
+                  durationMs = Number(durMatch[1]);
+                }
+              }
+            }
+
+            tests.push({ index, name, status, durationMs });
+          }
+
+          const extractMetric = (label) => {
+            const m = tapContent.match(new RegExp(`^#\\s+${label}\\s+([\\d.]+)`, 'm'));
+            return m ? Number(m[1]) : null;
+          };
+
+          const totalTests = extractMetric('tests') ?? tests.length;
+          const passedTests = extractMetric('pass') ?? tests.filter((t) => t.status === 'PASS').length;
+          const failedTests = extractMetric('fail') ?? tests.filter((t) => t.status === 'FAIL').length;
+          const skippedTests = extractMetric('skipped') ?? 0;
+          const totalDurationMs = extractMetric('duration_ms');
+
+          const passRate = totalTests > 0 ? Math.round((passedTests / totalTests) * 100) : 0;
+          const filledBlocks = Math.round((passRate / 100) * 10);
+          const healthBar = '█'.repeat(filledBlocks) + '░'.repeat(10 - filledBlocks);
+
+          const overallPassed =
+            installOutcome === 'success' &&
+            syntaxOutcome === 'success' &&
+            testsOutcome === 'success';
+
+          const overallBadge = overallPassed ? '✅ PASSED' : '❌ FAILED';
+          const checkedFiles = 8;
+
+          const lines = [];
+          lines.push(`# Graias Lab — CI Verification Summary`);
+          lines.push('');
+          lines.push(
+            `**Status:** ${overallBadge} · **Repo:** \`${repoName}\` · **Branch:** \`${refName}\` · **Commit:** \`${shortSha}\` · **Trigger:** \`${eventName}\` · **Runtime:** Node.js 24`
+          );
+          lines.push('');
+          lines.push('---');
+          lines.push('');
+          lines.push('## Quality Gate KPIs');
+          lines.push('');
+          lines.push('| Metric | Value |');
+          lines.push('| :--- | :--- |');
+          lines.push(`| **Syntax Files Checked** | ${checkedFiles} files (\`npm run check\`) |`);
+          lines.push(`| **Offline Unit Tests** | ${passedTests}/${totalTests} passed (${failedTests} failed, ${skippedTests} skipped) |`);
+          lines.push(`| **Oracle Suite Health** | \`${healthBar}\` **${passRate}%** |`);
+          if (totalDurationMs !== null) {
+            lines.push(`| **Suite Duration** | ${totalDurationMs.toFixed(2)} ms |`);
+          }
+          lines.push('');
+          lines.push('## Pipeline Stages');
+          lines.push('');
+          lines.push('| Stage | Command / Action | Outcome |');
+          lines.push('| :--- | :--- | :--- |');
+          lines.push(`| 1. Install Dependencies | \`npm ci\` | ${formatOutcome(installOutcome)} |`);
+          lines.push(`| 2. Syntax Verification | \`npm run check\` | ${formatOutcome(syntaxOutcome)} |`);
+          lines.push(`| 3. Offline Oracle Suite | \`npm test\` (\`node --test\`) | ${formatOutcome(testsOutcome)} |`);
+          lines.push('');
+
+          if (tests.length > 0) {
+            lines.push('## Offline Unit Test Cases (`tests/oracle.test.js`)');
+            lines.push('');
+            lines.push('| # | Test Case | Result | Duration |');
+            lines.push('| :--- | :--- | :--- | :--- |');
+            for (const t of tests) {
+              const icon = t.status === 'PASS' ? '✅ PASS' : '❌ FAIL';
+              const dur = t.durationMs !== null ? `${t.durationMs.toFixed(2)} ms` : '—';
+              const safeName = t.name.replace(/\|/g, '\\|');
+              lines.push(`| ${t.index} | ${safeName} | ${icon} | ${dur} |`);
+            }
+            lines.push('');
+          }
+
+          if (!overallPassed) {
+            lines.push('## Failure Diagnostics');
+            lines.push('');
+
+            if (syntaxOutcome === 'failure') {
+              const syntaxLog = readSafe('/tmp/syntax-check.log').trim();
+              lines.push('### Syntax Check Output');
+              lines.push('```text');
+              lines.push(syntaxLog ? syntaxLog.slice(-3000) : 'Syntax check failed with no captured output.');
+              lines.push('```');
+              lines.push('');
+            }
+
+            if (testsOutcome === 'failure') {
+              const failedList = tests.filter((t) => t.status === 'FAIL');
+              if (failedList.length > 0) {
+                lines.push('### Failed Test Cases');
+                for (const t of failedList) {
+                  lines.push(`- ❌ **#${t.index}**: ${t.name}`);
+                }
+                lines.push('');
+              }
+
+              const unitLog = readSafe('/tmp/unit-tests.log').trim();
+              lines.push('### Unit Test Runner Output');
+              lines.push('```text');
+              lines.push(unitLog ? unitLog.slice(-3000) : 'Unit tests failed with no captured output.');
+              lines.push('```');
+              lines.push('');
+            }
+          }
+
+          if (runUrl) {
+            lines.push(`---`);
+            lines.push(`🔗 [View full workflow run logs](${runUrl})`);
+          }
+
+          fs.appendFileSync(summaryPath, lines.join('\n') + '\n', 'utf8');
+          EOF
