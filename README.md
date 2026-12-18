@@ -12,9 +12,11 @@ Node.js CLI orchestrator (`v1.3.1`) simulating a multi-role fintech delivery loo
 
 [![Graias Lab - Multi-Agent QA & Test Oracle Dashboard](docs/assets/looker-studio-dashboard.png)](https://datastudio.google.com/s/tE15i_iLrFY)
 
+---
+
 ### Preview — 30s Trailer
 
-https://github.com/user-attachments/assets/97744e72-4f57-471c-91da-074515b070ea
+https://github.com/user-attachments/assets/271239dd-f8b4-4727-bde4-62fad22f05ed
 
 ---
 
