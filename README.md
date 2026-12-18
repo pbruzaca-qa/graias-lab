@@ -14,9 +14,12 @@ Node.js CLI orchestrator (`v1.3.1`) simulating a multi-role fintech delivery loo
 
 ---
 
-### Preview — 30s Trailer
+<details>
+<summary>Preview — 30s Trailer</summary>
 
 https://github.com/user-attachments/assets/271239dd-f8b4-4727-bde4-62fad22f05ed
+
+</details>
 
 ---
 
