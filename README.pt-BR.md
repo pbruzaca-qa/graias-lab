@@ -14,6 +14,15 @@ Orquestrador CLI em Node.js (`v1.3.1`) que simula um ciclo de entrega fintech co
 
 ---
 
+<details>
+<summary>Prévia — Trailer de 30s (em inglês)</summary>
+
+https://github.com/user-attachments/assets/c08df1c8-c9d6-4664-b55d-5be8b4c4ce55
+
+</details>
+
+---
+
 ## Ecossistema de Portfólio (Graias Lab ↔ Graias Fintech)
 
 1. **Fase 1 — `graias-lab` (Este Repositório):** Modelagem SDLC, injeção Shift-Left, Test Oracles JSON/HTTP, telemetria e triagem de QA (`BUG-PAY-001`).
